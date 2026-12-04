@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "Mopidy-YTMusic4"
+version = "0.1.0"
+description = "YouTube Music backend for Mopidy 4 — ytmusicapi 1.x metadata + yt-dlp streaming (no pytube)"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "Apache-2.0" }
+keywords = ["mopidy", "backend", "youtube-music"]
+classifiers = [
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "Mopidy>=4.0,<5",
+    "ytmusicapi>=1.12,<2",
+    "yt-dlp>=2026.10.1",
+    # yt-dlp's EJS components (n-signature challenge solver). Without a
+    # working signature solver, googlevideo rejects the signed stream URLs
+    # with 403. yt-dlp also needs a JS runtime on PATH (deno by default).
+    "yt-dlp-ejs>=0.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.entry-points."mopidy.ext"]
+ytmusic = "mopidy_ytmusic:Extension"
+
+[project.scripts]
+mopidy-ytmusic-setup = "mopidy_ytmusic.command:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mopidy_ytmusic"]
